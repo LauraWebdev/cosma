@@ -1,0 +1,22 @@
+:root {
+	font-family: Inter, system-ui, Helvetica, Arial, sans-serif;
+	font-display: optional;
+	font-size: 14px;
+}
+html {
+  box-sizing: border-box;
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+body {
+    margin: 0;
+    overflow: hidden;
+}
+#app {
+    background-color: var(--figma-color-bg);
+    color: var(--figma-color-text);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+}
