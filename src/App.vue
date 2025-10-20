@@ -12,43 +12,35 @@ import { onMounted, ref } from 'vue';
 import { Icon, IconManager } from './icon-manager';
 
 const icons = ref<Icon[]>([]);
+let searchToken = 0;
 
 onMounted(() => {
-	search('', '');
+	// Defer heavy icon data loading until after initial paint
+	requestAnimationFrame(() => {
+		void search('', '');
+	});
 });
 
-function search(category: string, query: string) {
-	if(query.trim() === '' && category.trim() !== '') {
-		icons.value = IconManager.listIconsInCategory(category);
+async function search(category: string, query: string) {
+	const currentToken = ++searchToken;
+	const cat = category.trim();
+	const q = query.trim();
+
+	if(q === '' && cat !== '') {
+		const list = await IconManager.listIconsInCategory(cat);
+		if (currentToken === searchToken) icons.value = list;
 		return;
 	}
 
-	if(query.trim() === '' && category.trim() === '') {
-		icons.value = IconManager.listAllIcons();
+	if(q === '' && cat === '') {
+		const list = await IconManager.listAllIcons();
+		if (currentToken === searchToken) icons.value = list;
 		return;
 	}
 
-	icons.value = IconManager.searchIcons(category, query);
+	const results = await IconManager.searchIcons(cat, q);
+	if (currentToken === searchToken) icons.value = results;
 }
-
-/*
-function createRectangles(count) {
-	parent.postMessage(
-		{
-			pluginMessage: {
-				type: 'CREATE_RECTANGLES',
-				count,
-			},
-		},
-		'*',
-	)
-}
-window.onmessage = (event) => {
-	const message = event.data.pluginMessage
-	if (message.type === 'POST_NODE_COUNT') {
-		nodeCount.value = message.count
-	}
-} */
 </script>
 
 <style scoped>
