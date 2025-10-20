@@ -1,5 +1,7 @@
 {
-	"private": true,
+    "name": "cosma",
+    "author": "Laura Sofia Heimann",
+    "version": "1.0.0",
 	"type": "module",
 	"scripts": {
 		"dev": "plugma dev",
