@@ -1,7 +1,13 @@
 <template>
 	<Header @search="search" />
-	<IconGrid :icons="icons" />
+	<IconGrid :icons="icons" @selectIcon="selectIcon" />
 	<Footer />
+
+    <IconDialog
+        :icon="selectedIcon"
+        v-if="selectedIcon"
+        ref="iconDialog"
+    />
 </template>
 
 <script lang="ts" setup>
@@ -10,8 +16,11 @@ import IconGrid from './components/IconGrid.vue';
 import Footer from './components/Footer.vue';
 import { onMounted, ref } from 'vue';
 import { Icon, IconManager } from './icon-manager';
+import IconDialog from "./components/IconDialog.vue";
 
 const icons = ref<Icon[]>([]);
+const selectedIcon = ref<Icon | null>(null);
+const iconDialog = ref<typeof IconDialog | null>(null);
 let searchToken = 0;
 
 onMounted(() => {
@@ -40,6 +49,11 @@ async function search(category: string, query: string) {
 
 	const results = await IconManager.searchIcons(cat, q);
 	if (currentToken === searchToken) icons.value = results;
+}
+
+function selectIcon(icon: Icon) {
+    selectedIcon.value = icon;
+    iconDialog.value?.show();
 }
 </script>
 

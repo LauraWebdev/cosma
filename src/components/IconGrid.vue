@@ -11,7 +11,8 @@
                 <button
                     v-for="icon in visibleIcons"
                     :key="icon.name"
-                    @click="importIcon(icon.name)"
+                    @click="selectIcon(icon)"
+                    @auxclick="importIcon(icon.name)"
                 >
                     <img
                       v-intersect="icon.name"
@@ -30,6 +31,10 @@ import { computed, onMounted, onUnmounted, reactive, ref, watch, type Directive 
 
 const props = defineProps<{
     icons: Array<Icon>;
+}>();
+
+const emits = defineEmits<{
+    selectIcon: [icon: Icon]
 }>();
 
 // Grid/item constants
@@ -105,6 +110,10 @@ function importIcon(iconName: string) {
             iconName: iconName,
         },
     }, '*',);
+}
+
+function selectIcon(icon: Icon) {
+    emits('selectIcon', icon);
 }
 
 // Data URL cache to avoid re-encoding SVGs repeatedly

@@ -22,10 +22,11 @@
 	},
 	"plugma": {
 		"manifest": {
-			"id": "cosma",
+            "id": "1562844131904989306",
 			"name": "Cosma - Input Prompts",
 			"main": "src/main.ts",
 			"ui": "src/ui.ts",
+            "documentAccess": "dynamic-page",
 			"editorType": [
 				"figma"
 			],
