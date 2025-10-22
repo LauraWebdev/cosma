@@ -1,8 +1,11 @@
 # Cosma - Input Prompts
 Cosma is a Figma plugin to easily search and import input icons provided by Kenney.nl
 
+[![Cosma - Input Prompts Trailer](https://img.youtube.com/vi/ZkcY5OKyy_I/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZkcY5OKyy_I "Cosma - Input Prompts [Trailer]")
+> Cosma - Input Prompts [Trailer]
+
 ## Usage
-Simply search for "Cosma" within Figma to get started.
+Simply search for "Cosma - Input Prompts" within Figma to get started or [click here](https://www.figma.com/community/plugin/1562844131904989306/cosma-input-prompts).
 
 ## Development
 ### Requirements
